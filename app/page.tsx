@@ -416,7 +416,7 @@ export default function Home() {
               </div>
               <div>
                 <p className="text-sm uppercase tracking-[0.12em] text-[color:var(--brand)]/80">Precio estimado</p>
-                <p className="mt-1 text-xl font-semibold text-[color:var(--ink)]">$75.000 COP</p>
+                <p className="mt-1 text-xl font-semibold text-[color:var(--ink)]">$160.000 COP</p>
               </div>
             </div>
           </div>
@@ -445,7 +445,7 @@ export default function Home() {
           <div className="flex-1">
             <p className="text-base font-semibold text-[color:var(--ink)]">La Casa Sumergida</p>
             <p className="text-sm text-[color:var(--ink-soft)]">Tapa blanda · Cantidad 1</p>
-            <p className="mt-2 text-base font-semibold text-[color:var(--ink)]">$75.000 COP</p>
+            <p className="mt-2 text-base font-semibold text-[color:var(--ink)]">$160.000 COP</p>
           </div>
         </div>
         <div className="mt-4 flex items-center justify-between border-t border-[color:var(--line)] pt-4">
