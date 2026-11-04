@@ -450,7 +450,7 @@ export default function Home() {
         </div>
         <div className="mt-4 flex items-center justify-between border-t border-[color:var(--line)] pt-4">
           <span className="text-sm text-[color:var(--ink-soft)]">Subtotal</span>
-          <span className="text-lg font-semibold">$75.000 COP</span>
+          <span className="text-lg font-semibold">$160.000 COP</span>
         </div>
         <button
           className="mt-4 w-full rounded-full bg-[color:var(--brand)] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-105"
