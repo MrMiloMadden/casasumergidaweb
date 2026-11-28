@@ -1,6 +1,7 @@
 "use client";
 
 import { Header, MobileMenu, Hero, Synopsis, Author, Gallery, Purchase, Cart, Footer } from "./components/sections";
+import { ClickButterflies } from "./components/subcomponents/ButterflyMagic";
 import { useEffect, useState } from "react";
 
 export default function Home() {
@@ -39,6 +40,7 @@ export default function Home() {
     <div className="relative min-h-screen bg-[color:var(--paper)] text-[color:var(--ink)]">
       <div className="pointer-events-none absolute inset-0 editorial-bg" aria-hidden="true" />
 
+      <ClickButterflies />
       <Header darkMode={darkMode} setDarkMode={setDarkMode} setCartOpen={setCartOpen} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       <MobileMenu mobileMenuOpen={mobileMenuOpen} closeMobileMenu={closeMobileMenu} />
 
