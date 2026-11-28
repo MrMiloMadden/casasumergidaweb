@@ -166,3 +166,42 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Decorative motion stays independent of layout and input handling. */
+.magic-butterfly { width: 38px; height: 32px; color: #a56b08; fill: #f4c842; overflow: visible; }
+.magic-wing { transform-box: fill-box; animation: magic-flap .32s ease-in-out infinite alternate; }
+.magic-wing-left { transform-origin: right center; }
+.magic-wing-right { transform-origin: left center; }
+.magic-click-layer { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.magic-spark { position: absolute; }
+.magic-spark .magic-butterfly { position: absolute; width: 26px; height: 21px; animation: magic-spark .9s ease-out forwards; }
+.magic-spark-right { --spark-x: 32px; --spark-rotate: 30deg; }
+.magic-spark-left { --spark-x: -30px; --spark-rotate: -30deg; }
+@keyframes magic-flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+@keyframes magic-spark { from { opacity: 1; transform: translate(-50%, -50%) scale(.5); } to { opacity: 0; transform: translate(var(--spark-x), -55px) rotate(var(--spark-rotate)) scale(1); } }
+
+/* The content is visible and interactive throughout the entrance. */
+.butterfly-entrance { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.butterfly-scatter { position: absolute; left: 50%; top: 42%; animation: butterfly-scatter 2s ease-out both; }
+.butterfly-scatter .magic-butterfly { width: 30px; height: 24px; }
+.butterfly-scatter-1 { --dx: -150px; --dy: -110px; --rotation: -35deg; }
+.butterfly-scatter-2 { --dx: -95px; --dy: -155px; --rotation: -20deg; animation-delay: .08s; }
+.butterfly-scatter-3 { --dx: 0px; --dy: -175px; --rotation: 10deg; animation-delay: .14s; }
+.butterfly-scatter-4 { --dx: 110px; --dy: -145px; --rotation: 30deg; animation-delay: .04s; }
+.butterfly-scatter-5 { --dx: 160px; --dy: -55px; --rotation: 40deg; animation-delay: .18s; }
+.butterfly-scatter-6 { --dx: -170px; --dy: -30px; --rotation: -45deg; animation-delay: .12s; }
+.butterfly-scatter-7 { --dx: 125px; --dy: 45px; --rotation: 55deg; animation-delay: .22s; }
+.butterfly-scatter-8 { --dx: -125px; --dy: 45px; --rotation: -50deg; animation-delay: .16s; }
+@keyframes butterfly-scatter {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  12% { opacity: .95; }
+  65% { opacity: .85; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1.4), calc(-50% + var(--dy) * 1.4)) rotate(var(--rotation)) scale(.7); }
+}
+@media (prefers-reduced-motion: reduce) { .butterfly-entrance { display: none; } }
+
+.butterfly-group-1 { margin-left: -18px; margin-top: 12px; animation-duration: 2.3s; }
+.butterfly-group-2 { margin-left: 18px; margin-top: -10px; animation-duration: 1.7s; }
+
+/* Keep the initial cluster within the first phone viewport. */
+@media (max-width: 767px) { .butterfly-scatter { top: min(220px, 30svh); } }

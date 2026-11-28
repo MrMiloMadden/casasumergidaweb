@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { EntranceButterflies } from "./ButterflyMagic";
 import type { Dispatch, SetStateAction } from "react";
 type Setter = Dispatch<SetStateAction<boolean>>;
 import { book } from "../../content";
@@ -9,8 +10,9 @@ export function Hero({ darkMode, setCartOpen }: ActionProps) {
   return (
     <section
           id="inicio"
-          className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-20 pt-12 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-10 lg:pt-16"
+          className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-20 pt-12 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-10 lg:pt-16"
         >
+          <EntranceButterflies />
           <div className="order-2 lg:order-1">
             <h1 className="font-[family-name:var(--font-display)] text-6xl leading-[0.95] text-[color:var(--ink)] sm:text-7xl md:text-8xl">
               La Casa
@@ -45,7 +47,7 @@ export function Hero({ darkMode, setCartOpen }: ActionProps) {
           <div className="order-1 mx-auto w-full max-w-md lg:order-2">
             <div className="rounded-[24px] border border-[color:var(--line)] bg-[color:var(--surface)] p-5 shadow-[0_20px_40px_rgba(25,35,45,0.08)]">
               <Image
-                src="/4.jpeg"
+                src="/libro.jpg"
                 alt="Portada del libro La Casa Sumergida"
                 width={560}
                 height={760}
