@@ -47,7 +47,7 @@ export function Hero({ darkMode, setCartOpen }: ActionProps) {
           <div className="order-1 mx-auto w-full max-w-md lg:order-2">
             <div className="rounded-[24px] border border-[color:var(--line)] bg-[color:var(--surface)] p-5 shadow-[0_20px_40px_rgba(25,35,45,0.08)]">
               <Image
-                src="/libro.jpg"
+                src="/libro_nuevo.jpg"
                 alt="Portada del libro La Casa Sumergida"
                 width={560}
                 height={760}

@@ -25,7 +25,7 @@ export function Cart({ cartOpen, setCartOpen }: CartProps) {
         </div>
         <p className="mt-1 text-sm text-[color:var(--ink-soft)]">1 artículo</p>
         <div className="mt-4 flex gap-4">
-          <Image src="/libro.jpg" alt="Libro La Casa Sumergida" width={90} height={120} className="h-24 w-20 rounded-[10px] object-cover" />
+          <Image src="/libro_nuevo.jpg" alt="Libro La Casa Sumergida" width={90} height={120} className="h-24 w-20 rounded-[10px] object-cover" />
           <div className="flex-1">
             <p className="text-base font-semibold text-[color:var(--ink)]">{book.title}</p>
             <p className="text-sm text-[color:var(--ink-soft)]">Tapa blanda · Cantidad 1</p>
