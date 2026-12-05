@@ -5,3 +5,7 @@ export const galleryItems = [
 ];
 
 export const book = { title: "La Casa Sumergida", author: "Larea Vanegas", price: "$160.000 COP", topics: ["Surrealismo", "Naturaleza", "Introspección", "Feminidad", "Sueños"] } as const;
+
+// Número comercial en formato internacional, solo dígitos.
+export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+export const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hola, me interesa comprar La Casa Sumergida. ¿Está disponible?")}` : null;
