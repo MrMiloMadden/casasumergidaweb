@@ -1,9 +1,9 @@
 "use client";
 import type { Dispatch, SetStateAction } from "react";
 type Setter = Dispatch<SetStateAction<boolean>>;
-type HeaderProps = { darkMode: boolean; setDarkMode: Setter; setCartOpen: Setter; mobileMenuOpen: boolean; setMobileMenuOpen: Setter };
+type HeaderProps = { darkMode: boolean; setDarkMode: Setter; mobileMenuOpen: boolean; setMobileMenuOpen: Setter };
 
-export function Header({ darkMode, setDarkMode, setCartOpen, mobileMenuOpen, setMobileMenuOpen }: HeaderProps) {
+export function Header({ darkMode, setDarkMode, mobileMenuOpen, setMobileMenuOpen }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--line)] bg-[color:var(--paper)]/95 backdrop-blur-sm">
         <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 lg:px-10">
@@ -82,17 +82,6 @@ export function Header({ darkMode, setDarkMode, setCartOpen, mobileMenuOpen, set
                   <path fill="currentColor" d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7.5 7.5 0 1 0 11.5 11.5z" />
                 </svg>
               )}
-            </button>
-
-            <button className="cart-button" type="button" onClick={() => setCartOpen((prev) => !prev)}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
-                <path
-                  fill="currentColor"
-                  d="M7 4H5L4 6H2v2h2l3.6 7.6-1.35 2.4A1 1 0 0 0 7.12 20H20v-2H8.42l.9-1.6H16a2 2 0 0 0 1.8-1.1L21 9a1 1 0 0 0-.9-1.45H6.2L7 4m1 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4m9 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"
-                />
-              </svg>
-              <span className="hidden md:inline">Carrito</span>
-              <span className="cart-badge">1</span>
             </button>
 
             <button

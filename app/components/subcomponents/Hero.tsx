@@ -1,12 +1,11 @@
 "use client";
 import Image from "next/image";
 import { EntranceButterflies } from "./ButterflyMagic";
-import type { Dispatch, SetStateAction } from "react";
-type Setter = Dispatch<SetStateAction<boolean>>;
+import { WhatsAppOrder } from "./WhatsAppOrder";
 import { book } from "../../content";
-type ActionProps = { darkMode: boolean; setCartOpen: Setter };
+type ActionProps = { darkMode: boolean };
 
-export function Hero({ darkMode, setCartOpen }: ActionProps) {
+export function Hero({ darkMode }: ActionProps) {
   return (
     <section
           id="inicio"
@@ -26,15 +25,9 @@ export function Hero({ darkMode, setCartOpen }: ActionProps) {
               donde lo botánico y lo emocional se entrelazan en una danza de colores suaves y formas orgánicas.
             </p>
             <div className="mt-7">
-              <button
-                className={`hidden rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:inline-flex ${
+              <WhatsAppOrder className={`hidden rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:inline-flex ${
                   darkMode ? "bg-orange-500" : "bg-violet-800"
-                }`}
-                type="button"
-                onClick={() => setCartOpen(true)}
-              >
-                Comprar ahora
-              </button>
+                }`} />
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {book.topics.map((topic) => (
@@ -55,15 +48,9 @@ export function Hero({ darkMode, setCartOpen }: ActionProps) {
                 priority
               />
             </div>
-            <button
-              className={`mt-4 w-full rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:hidden ${
+            <WhatsAppOrder className={`mt-4 w-full rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:hidden ${
                 darkMode ? "bg-orange-500" : "bg-violet-800"
-              }`}
-              type="button"
-              onClick={() => setCartOpen(true)}
-            >
-              Comprar ahora
-            </button>
+              }`} />
           </div>
         </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Header, MobileMenu, Hero, Synopsis, Author, Gallery, Purchase, Cart, Footer } from "./components/sections";
+import { Header, MobileMenu, Hero, Synopsis, Author, Gallery, Purchase, Footer } from "./components/sections";
 import { ClickButterflies } from "./components/subcomponents/ButterflyMagic";
 import { LaunchCountdown } from "./components/subcomponents/LaunchCountdown";
 import { useEffect, useState } from "react";
@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [themeReady, setThemeReady] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -43,11 +42,11 @@ export default function Home() {
 
       <ClickButterflies />
       <LaunchCountdown darkMode={darkMode} />
-      <Header darkMode={darkMode} setDarkMode={setDarkMode} setCartOpen={setCartOpen} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      <Header darkMode={darkMode} setDarkMode={setDarkMode} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       <MobileMenu mobileMenuOpen={mobileMenuOpen} closeMobileMenu={closeMobileMenu} />
 
       <main className="relative z-10">
-        <Hero darkMode={darkMode} setCartOpen={setCartOpen} />
+        <Hero darkMode={darkMode} />
 
         <Synopsis />
 
@@ -55,10 +54,9 @@ export default function Home() {
 
         <Gallery />
 
-        <Purchase setCartOpen={setCartOpen} />
+        <Purchase />
       </main>
 
-      <Cart cartOpen={cartOpen} setCartOpen={setCartOpen} />
       <Footer />
     </div>
   );

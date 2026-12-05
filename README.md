@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Pedidos por WhatsApp
+
+Configura `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.local` con el número comercial en formato internacional, solo dígitos (por ejemplo, `573001234567`). Sin esta variable, los enlaces de pedido permanecen deshabilitados. Para producción, configura la misma variable en tu plataforma de despliegue y vuelve a compilar el sitio: Next.js incorpora las variables `NEXT_PUBLIC_` durante la compilación. Reinicia el servidor de desarrollo después de cambiarla.
+
+El número es público: aparece en el enlace de WhatsApp y no debe tratarse como un secreto.
+
 ## Getting Started
 
 First, run the development server:
