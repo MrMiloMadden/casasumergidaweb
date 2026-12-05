@@ -21,7 +21,7 @@ export function Purchase() {
 
             <div className="mt-8 text-center">
               <p className="text-xl text-[color:var(--ink-soft)]">Para consultas y pedidos:</p>
-              <WhatsAppOrder className="mt-4 inline-block rounded-full border-2 border-[color:var(--gold)] px-8 py-3 text-lg font-semibold text-[color:var(--gold)] transition hover:bg-[color:var(--gold)] hover:text-[color:var(--paper)]" />
+              <WhatsAppOrder className="mt-4 inline-block rounded-full bg-green-700 px-8 py-3 text-lg font-semibold text-white transition hover:bg-green-800" />
             </div>
 
             <div className="mt-10 grid gap-4 border-t border-[color:var(--line)] pt-8 text-[color:var(--ink-soft)] sm:grid-cols-2 lg:grid-cols-4">

@@ -46,7 +46,7 @@ export default function Home() {
       <MobileMenu mobileMenuOpen={mobileMenuOpen} closeMobileMenu={closeMobileMenu} />
 
       <main className="relative z-10">
-        <Hero darkMode={darkMode} />
+        <Hero />
 
         <Synopsis />
 

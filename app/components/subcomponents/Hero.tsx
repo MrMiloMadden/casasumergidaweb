@@ -3,9 +3,7 @@ import Image from "next/image";
 import { EntranceButterflies } from "./ButterflyMagic";
 import { WhatsAppOrder } from "./WhatsAppOrder";
 import { book } from "../../content";
-type ActionProps = { darkMode: boolean };
-
-export function Hero({ darkMode }: ActionProps) {
+export function Hero() {
   return (
     <section
           id="inicio"
@@ -25,9 +23,7 @@ export function Hero({ darkMode }: ActionProps) {
               donde lo botánico y lo emocional se entrelazan en una danza de colores suaves y formas orgánicas.
             </p>
             <div className="mt-7">
-              <WhatsAppOrder className={`hidden rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:inline-flex ${
-                  darkMode ? "bg-orange-500" : "bg-violet-800"
-                }`} />
+              <WhatsAppOrder className="hidden rounded-full bg-green-700 px-7 py-3 text-base font-semibold text-white transition hover:bg-green-800 md:inline-flex" />
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {book.topics.map((topic) => (
@@ -48,9 +44,7 @@ export function Hero({ darkMode }: ActionProps) {
                 priority
               />
             </div>
-            <WhatsAppOrder className={`mt-4 w-full rounded-full px-7 py-3 text-base font-semibold text-white transition hover:brightness-105 md:hidden ${
-                darkMode ? "bg-orange-500" : "bg-violet-800"
-              }`} />
+            <WhatsAppOrder className="mt-6 block w-full rounded-full bg-green-700 px-7 py-3 text-center text-base font-semibold text-white transition hover:bg-green-800 md:hidden" />
           </div>
         </section>
   );
