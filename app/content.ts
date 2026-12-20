@@ -4,7 +4,7 @@ export const galleryItems = [
   { src: "/8.jpeg", alt: "Portada del libro Jardín sumergido", caption: "Jardín sumergido" },
 ];
 
-export const book = { title: "La Casa Sumergida", author: "Larea Vanegas", price: "$160.000 COP", topics: ["Surrealismo", "Naturaleza", "Introspección", "Feminidad", "Sueños"] } as const;
+export const book = { title: "La Casa Sumergida", author: "Larea Vanegas", price: 160000, topics: ["Surrealismo", "Naturaleza", "Introspección", "Feminidad", "Sueños"] } as const;
 
 // Número comercial en formato internacional, solo dígitos.
 export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";

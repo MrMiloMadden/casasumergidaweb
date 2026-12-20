@@ -1,47 +1,29 @@
 "use client";
-import Image from "next/image";
-import type { Dispatch, SetStateAction } from "react";
-type Setter = Dispatch<SetStateAction<boolean>>;
-import { book } from "../../content";
-type CartProps = { cartOpen: boolean; setCartOpen: Setter };
 
-export function Cart({ cartOpen, setCartOpen }: CartProps) {
+import Image from "next/image";
+import { book } from "../../content";
+import { formatCOP } from "../../shipping";
+
+type CartProps = { quantity: number; onQuantityChange: (quantity: number) => void };
+
+export function Cart({ quantity, onQuantityChange }: CartProps) {
   return (
-    <aside
-        aria-label="Carrito de compras"
-        className={`fixed z-50 w-full border-t border-[color:var(--line)] bg-[color:var(--surface)] p-4 shadow-2xl transition duration-300 md:bottom-6 md:right-6 md:w-[360px] md:rounded-[18px] md:border md:p-5 ${
-          cartOpen
-            ? "bottom-0 translate-y-0 opacity-100"
-            : "pointer-events-none -bottom-6 translate-y-full opacity-0 md:translate-y-6"
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          <p className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--brand)]">Carrito</p>
-          <button className="icon-button" type="button" onClick={() => setCartOpen(false)} aria-label="Cerrar carrito">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
-              <path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3 1.4 1.4z" />
-            </svg>
-          </button>
-        </div>
-        <p className="mt-1 text-sm text-[color:var(--ink-soft)]">1 artículo</p>
-        <div className="mt-4 flex gap-4">
-          <Image src="/libro_nuevo.jpg" alt="Libro La Casa Sumergida" width={90} height={120} className="h-24 w-20 rounded-[10px] object-cover" />
-          <div className="flex-1">
-            <p className="text-base font-semibold text-[color:var(--ink)]">{book.title}</p>
-            <p className="text-sm text-[color:var(--ink-soft)]">Tapa blanda · Cantidad 1</p>
-            <p className="mt-2 text-base font-semibold text-[color:var(--ink)]">{book.price}</p>
+    <div aria-label="Carrito de compras" className="rounded-2xl border border-[color:var(--line)] bg-[color:var(--paper)] p-5">
+      <h3 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--brand)]">Tu carrito</h3>
+      {quantity === 0 ? (
+        <div className="mt-4"><p>Tu carrito está vacío.</p><button type="button" onClick={() => onQuantityChange(1)} className="mt-3 rounded-full bg-[color:var(--brand)] px-5 py-2 text-white">Agregar libro</button></div>
+      ) : (
+        <>
+          <div className="mt-4 flex gap-4">
+            <Image src="/libro_nuevo.jpg" alt="Portada de La Casa Sumergida" width={80} height={108} className="h-28 w-20 rounded-lg object-cover" />
+            <div className="flex-1"><p className="font-semibold">{book.title}</p><p>{formatCOP(book.price)} por ejemplar</p>
+              <label className="mt-2 flex items-center gap-2">Cantidad <input type="number" min="1" max="99" value={quantity} onChange={(event) => { const n = event.currentTarget.valueAsNumber; if (Number.isInteger(n) && n >= 1 && n <= 99) onQuantityChange(n); }} className="w-20 rounded border border-[color:var(--line)] bg-[color:var(--surface)] p-1" /></label>
+              <button type="button" onClick={() => onQuantityChange(0)} className="mt-2 underline">Eliminar</button>
+            </div>
           </div>
-        </div>
-        <div className="mt-4 flex items-center justify-between border-t border-[color:var(--line)] pt-4">
-          <span className="text-sm text-[color:var(--ink-soft)]">Subtotal</span>
-          <span className="text-lg font-semibold">{book.price}</span>
-        </div>
-        <button
-          className="mt-4 w-full rounded-full bg-[color:var(--brand)] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-105"
-          type="button"
-        >
-          Finalizar compra
-        </button>
-      </aside>
+          <p className="mt-4 border-t border-[color:var(--line)] pt-4 font-semibold">Subtotal: {formatCOP(book.price * quantity)}</p>
+        </>
+      )}
+    </div>
   );
 }
