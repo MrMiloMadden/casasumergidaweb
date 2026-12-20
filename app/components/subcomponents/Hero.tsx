@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import { EntranceButterflies } from "./ButterflyMagic";
-import { WhatsAppOrder } from "./WhatsAppOrder";
 import { book } from "../../content";
 export function Hero() {
   return (
@@ -23,7 +22,7 @@ export function Hero() {
               donde lo botánico y lo emocional se entrelazan en una danza de colores suaves y formas orgánicas.
             </p>
             <div className="mt-7">
-              <WhatsAppOrder className="hidden rounded-full bg-green-700 px-7 py-3 text-base font-semibold text-white transition hover:bg-green-800 md:inline-flex" />
+              <a href="#comprar" className="hidden rounded-full bg-green-700 px-7 py-3 text-base font-semibold text-white transition hover:bg-green-800 md:inline-flex">Comprar el libro</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {book.topics.map((topic) => (
@@ -44,7 +43,7 @@ export function Hero() {
                 priority
               />
             </div>
-            <WhatsAppOrder className="mt-6 block w-full rounded-full bg-green-700 px-7 py-3 text-center text-base font-semibold text-white transition hover:bg-green-800 md:hidden" />
+            <a href="#comprar" className="mt-6 block w-full rounded-full bg-green-700 px-7 py-3 text-center text-base font-semibold text-white transition hover:bg-green-800 md:hidden">Comprar el libro</a>
           </div>
         </section>
   );

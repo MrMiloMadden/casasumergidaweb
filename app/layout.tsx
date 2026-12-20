@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "La Casa Sumergida — Larea Vanegas",
   description:
     "Una edición ilustrada en acuarela. Un sueño líquido donde la memoria se filtra entre la realidad.",
+
 };
 
 export default function RootLayout({

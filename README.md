@@ -40,3 +40,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Compra y tarifas de envío
+
+El precio del libro está en `app/content.ts` y las tarifas provisionales por ciudad en `app/shipping.ts`, en pesos colombianos. Cambiar esos valores requiere desplegar de nuevo. Las tarifas solo aplican a zonas urbanas; otros destinos se consultan por WhatsApp. Se cobra una tarifa por pedido, independientemente de la cantidad.
+
+El carrito y los datos de entrega se conservan temporalmente en el almacenamiento de sesión del navegador, no en un servidor. El QR está en `public/qr.jpg`: antes de publicar, comprobar que se escanea y que corresponde al destinatario correcto. El QR no confirma el pago; Larea debe revisar sus movimientos de Nequi. El cliente debe enviar el mensaje de WhatsApp y adjuntar el comprobante manualmente.
