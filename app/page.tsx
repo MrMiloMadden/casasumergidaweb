@@ -2,7 +2,6 @@
 
 import { Header, MobileMenu, Hero, Synopsis, Author, Gallery, Purchase, Footer } from "./components/sections";
 import { ClickButterflies } from "./components/subcomponents/ButterflyMagic";
-import { LaunchCountdown } from "./components/subcomponents/LaunchCountdown";
 import { useEffect, useState } from "react";
 
 export default function Home() {
@@ -41,7 +40,6 @@ export default function Home() {
       <div className="pointer-events-none absolute inset-0 editorial-bg" aria-hidden="true" />
 
       <ClickButterflies />
-      <LaunchCountdown darkMode={darkMode} />
       <Header darkMode={darkMode} setDarkMode={setDarkMode} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       <MobileMenu mobileMenuOpen={mobileMenuOpen} closeMobileMenu={closeMobileMenu} />
 

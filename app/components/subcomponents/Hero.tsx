@@ -22,7 +22,7 @@ export function Hero() {
               donde lo botánico y lo emocional se entrelazan en una danza de colores suaves y formas orgánicas.
             </p>
             <div className="mt-7">
-              <a href="#comprar" className="hidden rounded-full bg-green-700 px-7 py-3 text-base font-semibold text-white transition hover:bg-green-800 md:inline-flex">Comprar el libro</a>
+              <a href="#comprar" className="hidden rounded-full bg-[#2f7d95] dark:bg-orange-500 px-7 py-3 text-base font-semibold text-white dark:text-violet-950 transition hover:bg-[#24677b] dark:hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)] md:inline-flex">Comprar el libro</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {book.topics.map((topic) => (
@@ -43,7 +43,7 @@ export function Hero() {
                 priority
               />
             </div>
-            <a href="#comprar" className="mt-6 block w-full rounded-full bg-green-700 px-7 py-3 text-center text-base font-semibold text-white transition hover:bg-green-800 md:hidden">Comprar el libro</a>
+            <a href="#comprar" className="mt-6 block w-full rounded-full bg-[#2f7d95] dark:bg-orange-500 px-7 py-3 text-center text-base font-semibold text-white dark:text-violet-950 transition hover:bg-[#24677b] dark:hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)] md:hidden">Comprar el libro</a>
           </div>
         </section>
   );
