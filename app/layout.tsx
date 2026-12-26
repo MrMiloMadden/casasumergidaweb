@@ -15,9 +15,11 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lareavanegas.com"),
   title: "La Casa Sumergida — Larea Vanegas",
+  alternates: { canonical: "/" },
   description:
-    "Una edición ilustrada en acuarela. Un sueño líquido donde la memoria se filtra entre la realidad.",
+    "La Casa Sumergida, de Larea Vanegas: un libro ilustrado en acuarela sobre la memoria, los sueños y los espacios íntimos del alma.",
 
 };
 
